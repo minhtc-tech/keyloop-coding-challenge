@@ -118,7 +118,7 @@ describe('Sales Lead Management API (e2e)', () => {
       },
     };
 
-    const logger = new PinoLoggerService('silent');
+    const logger = new PinoLoggerService();
 
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [TestHttpModule],

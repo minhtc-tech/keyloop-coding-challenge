@@ -17,7 +17,8 @@ export interface HttpRequestLogPayload {
 export class PinoLoggerService implements LoggerService {
   private readonly logger: PinoLogger;
 
-  constructor(level = process.env.LOG_LEVEL || 'info') {
+  constructor() {
+    const level = process.env.LOG_LEVEL ?? 'info';
     this.logger = pino({
       level,
       timestamp: pino.stdTimeFunctions.isoTime,
