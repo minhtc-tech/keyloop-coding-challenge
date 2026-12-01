@@ -37,7 +37,6 @@ Once healthy:
 
 - Swagger UI: <http://localhost:3000/docs>
 - OpenAPI JSON: <http://localhost:3000/docs-json>
-- Health check: <http://localhost:3000/api/v1/health>
 
 ### Option 2: Local Development (PostgreSQL in Docker, NestJS locally)
 
@@ -85,36 +84,6 @@ npm run lint
 npm test
 # HTTP end-to-end tests (Supertest against NestJS pipeline, Swagger, validation, and error handling)
 npm run test:e2e
-```
-
----
-
-## cURL Examples
-
-List all incoming leads (Lead Inbox):
-
-```bash
-curl -s http://localhost:3000/api/v1/leads | jq
-```
-
-Fetch lead details with chronological follow-up activities:
-
-```bash
-curl -s http://localhost:3000/api/v1/leads/11111111-1111-4111-8111-111111111101 | jq
-```
-
-Log a new follow-up activity:
-
-```bash
-curl -s -X POST http://localhost:3000/api/v1/leads/11111111-1111-4111-8111-111111111103/activities \
-  -H "Content-Type: application/json" \
-  -d '{"description": "Called customer"}' | jq
-```
-
-Check service & PostgreSQL readiness:
-
-```bash
-curl -s http://localhost:3000/api/v1/health | jq
 ```
 
 ---
